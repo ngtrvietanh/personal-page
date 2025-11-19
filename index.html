@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nguyễn Trần Việt Anh | Trang Cá Nhân</title>
+
+  <style>
+    :root {
+      --bg1: #f7fbff;
+      --accent: #1565c0;
+      --accent-2: #42a5f5;
+      --card: #ffffff;
+      --text: #222;
+      --muted: #555;
+    }
+
+    /* Dark mode biến đổi màu */
+    .dark {
+      --bg1: #0e1117;
+      --card: #1a1f27;
+      --text: #e5e5e5;
+      --muted: #9ca3af;
+      --accent: #4c8dff;
+      --accent-2: #6aa8ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg1), #111);
+      color: var(--text);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      padding: 48px 18px;
+      text-align: center;
+      position: relative;
+      transition: 0.4s ease;
+    }
+
+    header h1 {
+      font-size: 2.1rem;
+      margin-bottom: 8px
+    }
+
+    .container {
+      max-width: 980px;
+      margin: -40px auto 40px;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 30px rgba(18, 30, 50, 0.06);
+      margin-bottom: 18px;
+      transition: 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    .top-row {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 6px solid white;
+      object-fit: cover;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .shake {
+      animation: shakeAnim 0.5s ease;
+    }
+
+    @keyframes shakeAnim {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(2deg);
+      }
+
+      50% {
+        transform: rotate(-2deg);
+      }
+
+      75% {
+        transform: rotate(2deg);
+      }
+
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    /* Scroll reveal */
+    .hidden {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.6s ease;
+    }
+
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    
+
+    /* Nút Toggle Dark Mode */
+    #darkToggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      font-size: 0.9rem;
+      color: white;
+      transition: 0.3s;
+    }
+
+    #darkToggle:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <button id="darkToggle">🌙 Dark Mode</button>
+
+    <h1>Nguyễn Trần Việt Anh</h1>
+    <p>Project Manager · React Native Developer · BA Learner</p>
+  </header>
+
+  <input type="file" id="avatarInput" accept="image/*" style="display:none" />
+
+  <main class="container">
+
+    <div class="card top-row">
+      <img class="avatar" src="https://develop-crm.ieltsarena.edu.vn/api/uploads/consultations/file-1763528561899-286812992.png">
+
+      <div class="info">
+        <strong style="font-size:1.05rem">Nguyễn Trần Việt Anh</strong>
+        <div class="muted" style="margin-top:6px">PM | React Native Developer | Yêu thích AI & Super App</div>
+
+        <div class="meta" style="margin-top:12px">
+          <span class="muted">📍 Hà Nam</span>
+          <span class="muted">⚙️ Automotive Engineering → IT</span>
+        </div>
+
+        <div style="margin-top:12px">
+          <a href="#projects">Xem dự án</a> · <a href="#skills">Kỹ năng</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="card" id="about">
+      <h2 class="section-title">Giới thiệu</h2>
+      <p>Xin chào! Mình là <strong>Việt Anh</strong>, hiện đang là <strong>Project Manager</strong> trong lĩnh vực phần mềm...</p>
+    </section>
+
+    <section class="card" id="skills">
+      <h2 class="section-title">🚀 Kỹ năng</h2>
+         <div class="skills-list">
+            <div class="skill-item">React Native</div>
+            <div class="skill-item">JavaScript</div>
+            <div class="skill-item">Business Analysis</div>
+            <div class="skill-item">Project Management</div>
+            <div class="skill-item">MongoDB</div>
+            <div class="skill-item">Figma</div>
+        </div>
+    </section>
+
+    <section class="card" id="projects">
+      <h2 class="section-title">📁 Dự án</h2>
+
+      <div class="project">
+        <h3>Super App Giáo Dục</h3>
+        <p class="muted">Xây dựng hệ sinh thái gồm Store, Education, CRM...</p>
+      </div>
+
+      <div class="project">
+        <h3>CRM – HRM – EDU Projects</h3>
+        <p class="muted">Quản lý dự án, nghiệp vụ...</p>
+      </div>
+
+      <div class="project">
+        <h3>Mobile Flashcard App</h3>
+        <p class="muted">Ứng dụng flashcard dùng Firebase...</p>
+      </div>
+    </section>
+
+    <section class="card" id="hobbies">
+      <h2 class="section-title">🎯 Sở thích</h2>
+      <p>Bóng đá, billiards, du lịch...</p>
+    </section>
+
+    <section class="card" id="contact">
+      <h2 class="section-title">📬 Liên hệ</h2>
+      <p>Email: <a href="mailto:tranvietanhcbh@gmail.com">tranvietanhcbh@gmail.com</a></p>
+      <p>Facebook: <a href="https://www.facebook.com/ken.tiny.7/" target="_blank">Facebook cá nhân</a></p>
+    </section>
+
+  </main>
+
+  <footer>&copy; 2025 Việt Anh.</footer>
+
+  <script>
+    // Đổi Avatar
+    const avatarEl = document.querySelector('.avatar');
+    const avatarInput = document.getElementById('avatarInput');
+
+    avatarEl.addEventListener('click', () => avatarInput.click());
+    avatarInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => (avatarEl.src = ev.target.result);
+      reader.readAsDataURL(file);
+    });
+
+    // Header Parallax
+    window.addEventListener("scroll", () => {
+      const header = document.querySelector("header");
+      header.style.opacity = 1 - window.scrollY * 0.0015;
+      header.style.transform = `translateY(${window.scrollY * 0.1}px)`;
+    });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll(".card").forEach(card => {
+      card.classList.add("hidden");
+      observer.observe(card);
+    });
+
+    // Avatar shake
+    avatarEl.addEventListener("click", () => {
+      avatarEl.classList.add("shake");
+      setTimeout(() => avatarEl.classList.remove("shake"), 600);
+    });
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute("href"))
+          .scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // ----------------------
+    // 🌙 DARK MODE
+    // ----------------------
+    const toggle = document.getElementById("darkToggle");
+
+    // Load trạng thái từ LocalStorage
+    if (localStorage.getItem("darkMode") === "enabled") {
+      document.body.classList.add("dark");
+      toggle.textContent = "☀️ Light Mode";
+    }
+
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      if (document.body.classList.contains("dark")) {
+        toggle.textContent = "☀️ Light Mode";
+        localStorage.setItem("darkMode", "enabled");
+      } else {
+        toggle.textContent = "🌙 Dark Mode";
+        localStorage.setItem("darkMode", "disabled");
+      }
+    });
+  </script>
+
+</body>
+
+</html>
+
+
